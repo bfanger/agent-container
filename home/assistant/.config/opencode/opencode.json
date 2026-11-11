@@ -15,17 +15,12 @@
             "context": 80000,
             "input": 80000,
             "output": 32000
-          }
-        },
-        "qwen3.8-vision": {
-          "name": "Qwen 3.8 Vision - 64K q4",
-          "modalities": {
-            "input": ["text", "image"]
           },
-          "limit": {
-            "context": 64000,
-            "input": 64000,
-            "output": 32000
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         },
         "qwen3.8-context": {
@@ -34,6 +29,12 @@
             "context": 160000,
             "input": 160000,
             "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         },
         "qwen3.8-vram": {
@@ -42,6 +43,12 @@
             "context": 30000,
             "input": 30000,
             "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         },
         "qwen3.8-mtp-q8": {
@@ -50,6 +57,12 @@
             "context": 43000,
             "input": 43000,
             "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         },
         "qwen3.8-unsloth": {
@@ -58,6 +71,12 @@
             "context": 56000,
             "input": 56000,
             "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         },
         "qwen3.6-mtp-q4": {
@@ -66,6 +85,12 @@
             "context": 56000,
             "input": 56000,
             "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         },
         "qwen3.6-q8": {
@@ -74,6 +99,12 @@
             "context": 50000,
             "input": 50000,
             "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         },
         "qwen3.6-q4": {
@@ -82,6 +113,12 @@
             "context": 110000,
             "input": 110000,
             "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         },
         "qwen3.6-mtp-q8": {
@@ -90,10 +127,36 @@
             "context": 40000,
             "input": 40000,
             "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         },
         "qfn-gyro-s": {
           "name": "Qwen Flash Next - Strata Gyro S - 128K",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
+          },
+          "limit": {
+            "context": 128000,
+            "input": 128000,
+            "output": 32000
+          }
+        },
+        "qfn-gyro-m": {
+          "name": "Qwen Flash Next - Strata Gyro M - 128K",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
+          },
           "limit": {
             "context": 128000,
             "input": 128000,
@@ -106,6 +169,12 @@
             "context": 131000,
             "input": 131000,
             "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         },
         "muse-glimmer-f16": {
@@ -114,6 +183,12 @@
             "context": 100000,
             "input": 100000,
             "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         },
         "muse-glimmer-dflash": {
@@ -122,6 +197,12 @@
             "context": 80000,
             "input": 80000,
             "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
           }
         }
       }
@@ -130,7 +211,11 @@
   "mcp": {
     "playwright": {
       "type": "local",
-      "command": ["npx", "@playwright/mcp@latest", "--browser=firefox"],
+      "command": [
+        "npx",
+        "@playwright/mcp@latest",
+        "--browser=firefox"
+      ],
       "enabled": false
     }
   }

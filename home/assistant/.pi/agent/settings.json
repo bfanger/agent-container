@@ -15,15 +15,11 @@
   },
   "enabledModels": [
     "llama-swap/qwen3.8-swift",
-    "llama-swap/qwen3.8-vision",
     "llama-swap/qwen3.8-context",
     "llama-swap/qwen3.8-vram",
     "llama-swap/qfn-gyro-s",
+    "llama-swap/qfn-gyro-m",
     "llama-swap/muse-glimmer"
   ],
-  "packages": [
-    "npm:pi-image-subagent",
-    "npm:@tintinweb/pi-subagents",
-    "npm:pi-agent-browser"
-  ]
+  "packages": ["npm:@tintinweb/pi-subagents", "npm:pi-agent-browser"]
 }
