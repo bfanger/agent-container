@@ -46,11 +46,11 @@ models:
   qfn-gyro-s:
     name: Qwen Flash Next - Strata Gyro S - 128K
     description: Strata - Optimized for intelligence & speed at the cost of system memory, 128K context
-    cmd: D:\ai-models\Strata\.venv\Scripts\python.exe D:\ai-models\Strata\serve\server.py --port ${PORT} --engine strata --config D:\ai-models\Strata\strata-gyro-gyro-s.json
+    cmd: D:\Strata\.venv\Scripts\python.exe D:\Strata\serve\server.py --port ${PORT} --engine strata --config D:\Strata\strata-gyro-gyro-s.json
   qfn-gyro-m:
     name: Qwen Flash Next - Strata Gyro M - 128K
     description: Strata - Optimized for intelligence & speed at the cost of system memory, 128K context
-    cmd: D:\ai-models\Strata\.venv\Scripts\python.exe D:\ai-models\Strata\serve\server.py --port ${PORT} --engine strata --config D:\ai-models\Strata\strata-gyro-gyro-s.json
+    cmd: D:\Strata\.venv\Scripts\python.exe D:\Strata\serve\server.py --port ${PORT} --engine strata --config D:\Strata\strata-gyro-gyro-s.json
 
   # Meta's Muse Glimmer 30B
   muse-glimmer:
