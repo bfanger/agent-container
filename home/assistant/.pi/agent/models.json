@@ -62,6 +62,20 @@
           }
         },
         {
+          "id": "qwen3.8-cyber",
+          "name": "Qwen 3.8 - Cyber 160K q4",
+          "input": ["text", "image"],
+          "contextWindow": 160000,
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "high": null,
+            "xhigh": "xhigh",
+            "max": null
+          }
+        },
+        {
           "id": "qwen3.8-unsloth",
           "name": "Qwen 3.8 - MTP 56K q4 unsloth",
           "input": ["text", "image"],

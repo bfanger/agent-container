@@ -65,6 +65,20 @@
             ]
           }
         },
+        "qwen3.8-cyber": {
+          "name": "Qwen 3.8 - Cyber 160K q4",
+          "limit": {
+            "context": 160000,
+            "input": 160000,
+            "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
+          }
+        },
         "qwen3.8-unsloth": {
           "name": "Qwen 3.8 - MTP 56K q4 unsloth",
           "limit": {
