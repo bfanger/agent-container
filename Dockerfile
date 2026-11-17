@@ -76,10 +76,10 @@ RUN npx -y playwright install && npm install -g agent-browser  && if [ "$(uname 
 COPY --chown=assistant:assistant ./home/assistant/.config/nvim /home/assistant/.config/nvim
 RUN /home/assistant/.config/nvim/neovim-docker-postinstall.sh
 # OpenCode
-RUN npm install -g opencode-ai
+RUN npm install -g @opencode/cli
 # Pi Agent
 COPY --chown=assistant:assistant ./home/assistant/.pi /home/assistant/.pi
-RUN npm install -g @earendil-works/pi-coding-agent && pi install npm:pi-agent-browser && pi install npm:@tintinweb/pi-subagents && pnpm --dir /home/assistant/.pi/agent/skills/get-console-messages install
+RUN npm install -g @earendil-works/pi-coding-agent && pi install npm:pi-agent-browser
 # little-coder
 ENV LITTLE_CODER_PERMISSION_MODE="accept-all"
 RUN npm install -g little-coder

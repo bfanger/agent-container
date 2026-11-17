@@ -22,5 +22,5 @@
     "llama-swap/qfn-gyro-m",
     "llama-swap/muse-glimmer"
   ],
-  "packages": ["npm:@tintinweb/pi-subagents", "npm:pi-agent-browser"]
+  "packages": ["npm:pi-agent-browser"]
 }

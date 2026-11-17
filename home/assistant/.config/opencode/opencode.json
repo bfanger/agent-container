@@ -1,11 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "llama-swap/qwen3.8-swift",
-  "provider": {
+  "providers": {
     "llama-swap": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "llama-swap",
-      "options": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
         "baseURL": "http://host.docker.internal:9931/v1"
       },
       "models": {
@@ -16,7 +16,7 @@
             "input": 80000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -30,7 +30,7 @@
             "input": 160000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -44,7 +44,7 @@
             "input": 30000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -58,7 +58,7 @@
             "input": 43000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -72,7 +72,7 @@
             "input": 160000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -86,7 +86,7 @@
             "input": 56000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -100,7 +100,7 @@
             "input": 56000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -114,7 +114,7 @@
             "input": 50000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -128,7 +128,7 @@
             "input": 110000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -142,7 +142,7 @@
             "input": 40000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -151,7 +151,7 @@
         },
         "qfn-gyro-s": {
           "name": "Qwen Flash Next - Strata Gyro S - 128K",
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -165,7 +165,7 @@
         },
         "qfn-gyro-m": {
           "name": "Qwen Flash Next - Strata Gyro M - 128K",
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -184,7 +184,7 @@
             "input": 131000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -198,7 +198,7 @@
             "input": 100000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -212,7 +212,7 @@
             "input": 80000,
             "output": 32000
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text",
               "image"
@@ -223,14 +223,16 @@
     }
   },
   "mcp": {
-    "playwright": {
-      "type": "local",
-      "command": [
-        "npx",
-        "@playwright/mcp@latest",
-        "--browser=firefox"
-      ],
-      "enabled": false
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "@playwright/mcp@latest",
+          "--browser=firefox"
+        ],
+        "disabled": true
+      }
     }
   }
 }
