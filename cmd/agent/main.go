@@ -169,6 +169,10 @@ func getMountPaths(subpath string) ([]string, bool) {
 		mountPaths = append(mountPaths, ".next")
 	}
 
+	if isDir(filepath.Join(subpath, ".vite-hooks")) {
+		mountPaths = append(mountPaths, ".vite-hooks/_")
+	}
+
 	if _, err := os.Stat(filepath.Join(subpath, "pyproject.toml")); err == nil {
 		mountPaths = append(mountPaths, ".venv", "__pycache__")
 	}

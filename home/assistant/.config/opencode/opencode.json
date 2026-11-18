@@ -10,10 +10,10 @@
       },
       "models": {
         "qwen3.8-swift": {
-          "name": "Qwen 3.8 Swift - MTP 80K q4",
+          "name": "Qwen 3.8 Swift - MTP 100K q4",
           "limit": {
-            "context": 80000,
-            "input": 80000,
+            "context": 100000,
+            "input": 100000,
             "output": 32000
           },
           "capabilities": {

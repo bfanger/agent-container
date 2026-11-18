@@ -7,9 +7,9 @@
       "models": [
         {
           "id": "qwen3.8-swift",
-          "name": "Qwen 3.8 Swift - MTP 80K q4",
+          "name": "Qwen 3.8 Swift - MTP 100K q4",
           "input": ["text", "image"],
-          "contextWindow": 80000,
+          "contextWindow": 100000,
           "reasoning": true,
           "thinkingLevelMap": {
             "off": null,
