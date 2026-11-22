@@ -21,9 +21,9 @@
         },
         {
           "id": "qwen3.8-context",
-          "name": "Qwen 3.8 Context - 160K q4",
+          "name": "Qwen 3.8 Context - 200K q4",
           "input": ["text", "image"],
-          "contextWindow": 160000,
+          "contextWindow": 200000,
           "reasoning": true,
           "thinkingLevelMap": {
             "off": null,
@@ -63,9 +63,9 @@
         },
         {
           "id": "qwen3.8-cyber",
-          "name": "Qwen 3.8 - Cyber 160K q4",
+          "name": "Qwen 3.8 - Cyber 200K q4",
           "input": ["text", "image"],
-          "contextWindow": 160000,
+          "contextWindow": 200000,
           "reasoning": true,
           "thinkingLevelMap": {
             "off": null,

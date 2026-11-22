@@ -10,17 +10,25 @@
   },
   "little_coder": {
     "default_model_profile": {
-      "thinking_budget": 16000
+      "thinking_budget": 16001
     }
   },
   "enabledModels": [
     "llama-swap/qwen3.8-swift",
     "llama-swap/qwen3.8-context",
     "llama-swap/qwen3.8-vram",
+    "llama-swap/qwen3.8-mtp-q8",
     "llama-swap/qwen3.8-cyber",
+    "llama-swap/qwen3.8-unsloth",
+    "llama-swap/qwen3.6-mtp-q4",
+    "llama-swap/qwen3.6-q8",
+    "llama-swap/qwen3.6-q4",
+    "llama-swap/qwen3.6-mtp-q8",
     "llama-swap/qfn-gyro-s",
     "llama-swap/qfn-gyro-m",
-    "llama-swap/muse-glimmer"
+    "llama-swap/muse-glimmer",
+    "llama-swap/muse-glimmer-f16",
+    "llama-swap/muse-glimmer-dflash"
   ],
   "packages": ["npm:pi-agent-browser"]
 }

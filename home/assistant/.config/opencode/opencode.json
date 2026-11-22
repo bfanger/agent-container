@@ -24,10 +24,10 @@
           }
         },
         "qwen3.8-context": {
-          "name": "Qwen 3.8 Context - 160K q4",
+          "name": "Qwen 3.8 Context - 200K q4",
           "limit": {
-            "context": 160000,
-            "input": 160000,
+            "context": 200000,
+            "input": 200000,
             "output": 32000
           },
           "capabilities": {
@@ -66,10 +66,10 @@
           }
         },
         "qwen3.8-cyber": {
-          "name": "Qwen 3.8 - Cyber 160K q4",
+          "name": "Qwen 3.8 - Cyber 200K q4",
           "limit": {
-            "context": 160000,
-            "input": 160000,
+            "context": 200000,
+            "input": 200000,
             "output": 32000
           },
           "capabilities": {
