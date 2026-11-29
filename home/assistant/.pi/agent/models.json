@@ -7,7 +7,7 @@
       "models": [
         {
           "id": "qwen3.8-swift",
-          "name": "Qwen 3.8 Swift - MTP 100K q4",
+          "name": "Qwen 3.8 Swift - MTP 100K",
           "input": ["text", "image"],
           "contextWindow": 100000,
           "reasoning": true,
@@ -21,7 +21,7 @@
         },
         {
           "id": "qwen3.8-context",
-          "name": "Qwen 3.8 Context - 200K q4",
+          "name": "Qwen 3.8 Context - 200K",
           "input": ["text", "image"],
           "contextWindow": 200000,
           "reasoning": true,
@@ -35,7 +35,7 @@
         },
         {
           "id": "qwen3.8-vram",
-          "name": "Qwen 3.8 - 30K q4",
+          "name": "Qwen 3.8 Low VRAM - 30K",
           "input": ["text", "image"],
           "contextWindow": 30000,
           "reasoning": true,
@@ -48,22 +48,8 @@
           }
         },
         {
-          "id": "qwen3.8-mtp-q8",
-          "name": "Qwen 3.8 KV - MTP 43K q8",
-          "input": ["text", "image"],
-          "contextWindow": 43000,
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "off": null,
-            "minimal": null,
-            "high": null,
-            "xhigh": "xhigh",
-            "max": null
-          }
-        },
-        {
           "id": "qwen3.8-cyber",
-          "name": "Qwen 3.8 - Cyber 200K q4",
+          "name": "Qwen 3.8 - Cyber 200K",
           "input": ["text", "image"],
           "contextWindow": 200000,
           "reasoning": true,
@@ -76,56 +62,6 @@
           }
         },
         {
-          "id": "qwen3.8-unsloth",
-          "name": "Qwen 3.8 - MTP 56K q4 unsloth",
-          "input": ["text", "image"],
-          "contextWindow": 56000,
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "off": null,
-            "minimal": null,
-            "high": null,
-            "xhigh": "xhigh",
-            "max": null
-          }
-        },
-        {
-          "id": "qwen3.6-mtp-q4",
-          "name": "Qwen 3.6 - MTP 56K q4",
-          "input": ["text", "image"],
-          "contextWindow": 56000
-        },
-        {
-          "id": "qwen3.6-q8",
-          "name": "Qwen 3.6 - 50K q8",
-          "input": ["text", "image"],
-          "contextWindow": 50000
-        },
-        {
-          "id": "qwen3.6-q4",
-          "name": "Qwen 3.6 Context - 110K q4",
-          "input": ["text", "image"],
-          "contextWindow": 110000
-        },
-        {
-          "id": "qwen3.6-mtp-q8",
-          "name": "Qwen 3.6 KV - MTP 40K q8",
-          "input": ["text", "image"],
-          "contextWindow": 40000
-        },
-        {
-          "id": "qfn-gyro-s",
-          "name": "Qwen Flash Next - Strata Gyro S - 128K",
-          "input": ["text", "image"],
-          "contextWindow": 128000
-        },
-        {
-          "id": "qfn-gyro-m",
-          "name": "Qwen Flash Next - Strata Gyro M - 128K",
-          "input": ["text", "image"],
-          "contextWindow": 128000
-        },
-        {
           "id": "muse-glimmer",
           "name": "Muse Glimmer - 131K",
           "input": ["text", "image"],
@@ -136,24 +72,10 @@
           }
         },
         {
-          "id": "muse-glimmer-f16",
-          "name": "Muse Glimmer - 100K f16",
-          "input": ["text", "image"],
-          "contextWindow": 100000,
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "id": "muse-glimmer-dflash",
-          "name": "Muse Glimmer - DFlash 80K",
-          "input": ["text", "image"],
-          "contextWindow": 80000,
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "xhigh": "xhigh"
-          }
+          "id": "luminescent-void",
+          "name": "Luminescent-Void 31B 30K",
+          "input": ["text"],
+          "contextWindow": 30000
         }
       ]
     }
