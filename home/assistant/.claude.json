@@ -8,6 +8,10 @@
     "/app": {
       "hasTrustDialogAccepted": true,
       "projectOnboardingSeenCount": 1
+    },
+    "/_PLACEHOLDER_": {
+      "hasTrustDialogAccepted": true,
+      "projectOnboardingSeenCount": 1
     }
   }
 }

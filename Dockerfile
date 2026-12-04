@@ -68,6 +68,7 @@ RUN herdr plugin install lucasleon2107/herdr-tab-title-sync --yes \
 # Vite Plus
 RUN curl -fsSL https://vite.plus | VP_NODE_MANAGER=no bash
 # Claude Code
+ENV CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1
 RUN curl -fsSL https://claude.ai/install.sh | bash
 # Preinstall Playwright & Agent Browser
 RUN npx -y playwright install && npm install -g agent-browser  && if [ "$(uname -m)" != "aarch64" ]; then agent-browser install; fi
@@ -98,4 +99,4 @@ EXPOSE 3000
 EXPOSE 5173
 EXPOSE 8000
 
-CMD ["/home/assistant/.local/bin/herdr"]
+CMD ["/home/assistant/.config/init.sh"]
