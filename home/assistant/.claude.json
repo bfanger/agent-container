@@ -1,5 +1,6 @@
 {
   "hasCompletedOnboarding": true,
+  "installMethod": "native",
   "customApiKeyResponses": {
     "approved": ["sk-not-a-real-key"],
     "rejected": []

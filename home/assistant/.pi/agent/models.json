@@ -6,6 +6,22 @@
       "apiKey": "none",
       "models": [
         {
+          "id": "qwen4-moe",
+          "name": "Qwen 4 - 35B A3B - 200K",
+          "input": ["text"],
+          "contextWindow": 200000,
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          }
+        },
+        {
           "id": "qwen3.8-swift",
           "name": "Qwen 3.8 Swift - MTP 100K",
           "input": ["text", "image"],

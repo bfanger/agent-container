@@ -94,6 +94,8 @@ ENV BLENDER_HOST="host.docker.internal"
 RUN uvx mcp-for-blender --help && npx -y chrome-devtools-mcp --help
 
 COPY --chown=assistant:assistant ./home/assistant /home/assistant
+# Upgrade agents (when using docker cache is outdated)
+RUN /home/assistant/.config/update.sh && /home/assistant/.local/bin/mise up
 EXPOSE 80
 EXPOSE 3000
 EXPOSE 5173

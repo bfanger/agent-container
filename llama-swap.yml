@@ -1,31 +1,37 @@
 globalTTL: 600
 
 models:
+  # Qwen 4
+  qwen4-moe:
+    name: Qwen 4 - 35B A3B - 200K
+    description: Qwen 4 MoE IQ2_S
+    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --no-mmproj-offload --cache-type-k q4_0 --cache-type-v q4_0 --cache-ram 4096 --no-reasoning-preserve --model D:\ai-models\ISTA-DASLab\Qwen4-35B-A3B-GSQ-RCO-GGUF\Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf --mmproj D:\ai-models\ISTA-DASLab\Qwen4-35B-A3B-GSQ-RCO-GGUF\mmproj-Qwen4-35B-A3B-Q8_0.gguf --ctx-size 200000
+
   # Qwen3.8 27B
   qwen3.8-swift:
     name: Qwen 3.8 Swift - MTP 100K
     description: UkisAI Swift finetune, for faster reasoning and improved compression
-    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --fit off --load-mode none --no-mmproj-offload --n-gpu-layers -1 --parallel 1 --cache-type-v q4_0 --cache-type-k q4_0 --cache-ram 4096 --threads 8 --threads-batch 12 --reasoning-effort medium --spec-type draft-mtp --spec-draft-n-max 3 --ctx-size 100000 --model D:\ai-models\ukisai\Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\mmproj-Qwen3.8-27B-BF16.gguf
+    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --load-mode none --no-mmproj-offload --cache-type-k q4_0 --cache-type-v q4_0 --cache-ram 4096 --reasoning-effort medium --spec-type draft-mtp --spec-draft-n-max 3 --model D:\ai-models\ukisai\Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\mmproj-Qwen3.8-27B-BF16.gguf --ctx-size 100000
   qwen3.8-context:
     name: Qwen 3.8 Context - 200K
     description: Balanced towards context
-    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --fit off --load-mode none --no-mmproj-offload --n-gpu-layers -1 --parallel 1 --cache-type-v q4_0 --cache-type-k q4_0 --cache-ram 4096 --threads 8 --threads-batch 12 --reasoning-effort medium --no-reasoning-preserve --ctx-size 200000 --model D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\mmproj-Qwen3.8-27B-BF16.gguf
+    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --load-mode none --no-mmproj-offload --cache-type-k q4_0 --cache-type-v q4_0 --cache-ram 4096 --reasoning-effort medium --no-reasoning-preserve --model D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\mmproj-Qwen3.8-27B-BF16.gguf --ctx-size 200000
   qwen3.8-vram:
     name: Qwen 3.8 Low VRAM - 30K
     description: Balanced towards free GPU memory
-    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --fit off --load-mode none --no-mmproj-offload --n-gpu-layers -1 --parallel 1 --cache-type-v q4_0 --cache-type-k q4_0 --cache-ram 2048 --threads 8 --threads-batch 12 --reasoning-effort medium --no-reasoning-preserve --ctx-size 30000 --model D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\mmproj-Qwen3.8-27B-BF16.gguf
+    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --load-mode none --no-mmproj-offload --cache-type-k q4_0 --cache-type-v q4_0 --cache-ram 2048 --reasoning-effort medium --no-reasoning-preserve --model D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\mmproj-Qwen3.8-27B-BF16.gguf --ctx-size 30000
   qwen3.8-cyber:
     name: Qwen 3.8 - Cyber 200K
     description: Cyber Security assistant
-    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --fit off --load-mode none --no-mmproj-offload --n-gpu-layers -1 --parallel 1 --cache-type-v q4_0 --cache-type-k q4_0 --cache-ram 4096 --threads 8 --threads-batch 12 --reasoning-effort medium --ctx-size 200000 --model D:\ai-models\jegreene\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\jegreene\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-heretic-mmproj-F16.gguf
+    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --load-mode none --no-mmproj-offload --cache-type-k q4_0 --cache-type-v q4_0 --cache-ram 4096 --reasoning-effort medium --model D:\ai-models\jegreene\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\jegreene\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-heretic-mmproj-F16.gguf --chat-template-file D:\ai-models\jegreene\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-heretic-chat-template.jinja --ctx-size 200000
 
   # Meta's Muse Glimmer 30B
   muse-glimmer:
     name: Muse Glimmer - 131K
     description: Open-weight model from Meta
-    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --temp 1.0 --top-p 0.95 --top-k 64 --fit off --load-mode none --no-mmproj-offload --n-gpu-layers -1 --parallel 1 --threads 8 --threads-batch 12 --ctx-size 131000 --model D:\ai-models\unsloth\Muse-Glimmer-30B-GGUF\Muse-Glimmer-30B-UD-IQ3_XXS.gguf --mmproj D:\ai-models\unsloth\Muse-Glimmer-30B-GGUF\mmproj-kquant.gguf
+    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 64 --load-mode none --no-mmproj-offload --model D:\ai-models\unsloth\Muse-Glimmer-30B-GGUF\Muse-Glimmer-30B-UD-IQ3_XXS.gguf --mmproj D:\ai-models\unsloth\Muse-Glimmer-30B-GGUF\mmproj-kquant.gguf --ctx-size 131000
 
   luminescent-void:
     name: Luminescent-Void 31B 30K
     description: Gemma 4 finetune - non coding
-    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --temp 1.0 --top-p 0.95 --top-k 64 --min-p 0.04 --presence-penalty 0.0 --repeat-penalty 1.05 --frequency-penalty 0.0 --fit off --load-mode none --n-gpu-layers all --parallel 1 --flash-attn on --cache-type-v q8_0 --cache-type-k q8_0 --cache-ram 4096 --threads 8 --threads-batch 12 --ctx-size 30000 --model D:\ai-models\mradermacher\Luminescent-Void-31B-i1-GGUF\Luminescent-Void-31B.i1-IQ3_XXS.gguf
+    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 64 --min-p 0.04 --presence-penalty 0.0 --repeat-penalty 1.05 --frequency-penalty 0.0 --load-mode none --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --cache-ram 4096 --model D:\ai-models\mradermacher\Luminescent-Void-31B-i1-GGUF\Luminescent-Void-31B.i1-IQ3_XXS.gguf --ctx-size 30000

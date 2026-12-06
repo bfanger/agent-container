@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "llama-swap/qwen3.8-swift",
+  "model": "llama-swap/qwen4-moe",
   "providers": {
     "llama-swap": {
       "name": "llama-swap",
@@ -9,6 +9,19 @@
         "baseURL": "http://host.docker.internal:9931/v1"
       },
       "models": {
+        "qwen4-moe": {
+          "name": "Qwen 4 - 35B A3B - 200K",
+          "limit": {
+            "context": 200000,
+            "input": 200000,
+            "output": 32000
+          },
+          "capabilities": {
+            "input": [
+              "text"
+            ]
+          }
+        },
         "qwen3.8-swift": {
           "name": "Qwen 3.8 Swift - MTP 100K",
           "limit": {

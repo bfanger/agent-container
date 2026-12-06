@@ -1,6 +1,6 @@
 {
   "defaultProvider": "llama-swap",
-  "defaultModel": "qwen3.8-swift",
+  "defaultModel": "qwen4-moe",
   "defaultProjectTrust": "always",
   "hideThinkingBlock": true,
   "compaction": {
@@ -10,10 +10,11 @@
   },
   "little_coder": {
     "default_model_profile": {
-      "thinking_budget": 16001
+      "thinking_budget": 16000
     }
   },
   "enabledModels": [
+    "llama-swap/qwen4-moe",
     "llama-swap/qwen3.8-swift",
     "llama-swap/qwen3.8-context",
     "llama-swap/qwen3.8-vram",
