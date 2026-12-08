@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "llama-swap/qwen4-moe",
+  "model": "llama-swap/qwen3.8-swift",
   "providers": {
     "llama-swap": {
       "name": "llama-swap",

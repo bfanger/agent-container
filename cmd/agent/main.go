@@ -88,8 +88,9 @@ func main() {
 		mountPaths = append(mountPaths, ".pnpm-store")
 	}
 
-	volume := regexp.MustCompile(`[-.]`).ReplaceAllString(projectSlug, "_")
-	subdomain := regexp.MustCompile(`[.]`).ReplaceAllString(projectSlug, "-")
+	invalid := regexp.MustCompile(`[^a-zA-Z0-9]`)
+	volume := invalid.ReplaceAllString(projectSlug, "_")
+	subdomain := invalid.ReplaceAllString(projectSlug, "-")
 
 	if len(mountPaths) != 0 && !*dry {
 		joinedPaths := strings.Join(mountPaths, " ")

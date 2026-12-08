@@ -1,6 +1,8 @@
 {
   "hasCompletedOnboarding": true,
   "installMethod": "native",
+  "hasSeenAutoDefaultNotice": true,
+  "hasSeenAutoDefaultNudge": true,
   "customApiKeyResponses": {
     "approved": ["sk-not-a-real-key"],
     "rejected": []

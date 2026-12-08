@@ -5,7 +5,7 @@ models:
   qwen4-moe:
     name: Qwen 4 - 35B A3B - 200K
     description: Qwen 4 MoE IQ2_S
-    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --no-mmproj-offload --cache-type-k q4_0 --cache-type-v q4_0 --cache-ram 4096 --no-reasoning-preserve --model D:\ai-models\ISTA-DASLab\Qwen4-35B-A3B-GSQ-RCO-GGUF\Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf --mmproj D:\ai-models\ISTA-DASLab\Qwen4-35B-A3B-GSQ-RCO-GGUF\mmproj-Qwen4-35B-A3B-Q8_0.gguf --ctx-size 200000
+    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --load-mode none --no-mmproj-offload --cache-type-k q4_0 --cache-type-v q4_0 --cache-ram 4096 --lazy-mode on --override-tensor per_layer_token_embd=CPU --model D:\ai-models\ISTA-DASLab\Qwen4-35B-A3B-GSQ-RCO-GGUF\Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf --mmproj D:\ai-models\ISTA-DASLab\Qwen4-35B-A3B-GSQ-RCO-GGUF\mmproj-Qwen4-35B-A3B-Q8_0.gguf --ctx-size 200000
 
   # Qwen3.8 27B
   qwen3.8-swift:

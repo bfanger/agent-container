@@ -1,6 +1,6 @@
 {
   "defaultProvider": "llama-swap",
-  "defaultModel": "qwen4-moe",
+  "defaultModel": "qwen3.8-swift",
   "defaultProjectTrust": "always",
   "hideThinkingBlock": true,
   "compaction": {
