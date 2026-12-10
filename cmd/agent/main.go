@@ -83,10 +83,7 @@ func main() {
 
 	projectSlug := filepath.Base(projectPath)
 
-	mountPaths, usesPnpm := getMountPaths(projectPath)
-	if usesPnpm {
-		mountPaths = append(mountPaths, ".pnpm-store")
-	}
+	mountPaths := getMountPaths(projectPath)
 
 	invalid := regexp.MustCompile(`[^a-zA-Z0-9]`)
 	volume := invalid.ReplaceAllString(projectSlug, "_")
@@ -163,16 +160,11 @@ func main() {
 	}
 }
 
-func getMountPaths(subpath string) ([]string, bool) {
+func getMountPaths(subpath string) []string {
 	var mountPaths []string
-	usesPnpm := false
 
 	if _, err := os.Stat(filepath.Join(subpath, "package.json")); err == nil {
 		mountPaths = append(mountPaths, "node_modules")
-		if _, err := os.Stat(filepath.Join(subpath, "pnpm-lock.yaml")); err == nil {
-			usesPnpm = true
-		}
-
 	}
 
 	if _, err := os.Stat(filepath.Join(subpath, "composer.json")); err == nil {
@@ -225,9 +217,6 @@ func getMountPaths(subpath string) ([]string, bool) {
 		}
 
 		if _, err := os.Stat(filepath.Join(path, "package.json")); err == nil {
-			if _, err := os.Stat(filepath.Join(path, "pnpm-lock.yaml")); err == nil {
-				usesPnpm = true
-			}
 			relPath := strings.ReplaceAll(rel, string(filepath.Separator), "/")
 			mountPaths = append(mountPaths, relPath+"/node_modules")
 		}
@@ -235,7 +224,7 @@ func getMountPaths(subpath string) ([]string, bool) {
 		return nil
 	})
 
-	return mountPaths, usesPnpm
+	return mountPaths
 }
 
 func getDependencies(path string) ([]string, error) {
