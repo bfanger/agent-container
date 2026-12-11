@@ -36,6 +36,7 @@ func main() {
 	proxy := flag.String("proxy", "", "Autostart proxy on 9931 to [host]:[port]")
 	claudeProxy := flag.Bool("claude-proxy", false, "Autostart Claude subscription proxy on 9911")
 	writableGit := flag.Bool("writable-git", false, "Allow write access to the .git folder (default: readonly)")
+	noGit := flag.Bool("no-git", false, "Allow starting in a folder without git")
 
 	flag.Parse()
 
@@ -76,8 +77,8 @@ func main() {
 		panic(err)
 	}
 
-	if !isInsideGitRepo(projectPath) {
-		fmt.Fprintln(os.Stderr, "Error: not inside a project (no .git detected)")
+	if !*noGit && !isInsideGitRepo(projectPath) {
+		fmt.Fprintln(os.Stderr, "Error: not inside a git project. Add --no-git to continue.")
 		os.Exit(1)
 	}
 
@@ -143,7 +144,10 @@ func main() {
 			fmt.Sprintf("type=volume,src=%s,volume-subpath=%s,destination=/app/%s/%s", volume, path, projectSlug, path),
 		)
 	}
-
+	if *noGit && isDir(filepath.Join(projectPath, ".git")) {
+		fmt.Fprintln(os.Stderr, "Error: Use --no-git only when the folder doesn't have a .git folder.")
+		os.Exit(1)
+	}
 	if !*writableGit && isDir(filepath.Join(projectPath, ".git")) {
 		runArgs = append(runArgs,
 			"--mount",
