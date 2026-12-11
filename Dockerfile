@@ -33,7 +33,8 @@ RUN dnf update -y && dnf install -y \
   perl-JSON-PP \
   python3 python3-pip python3-pillow python3-numpy python3-matplotlib python3-scipy python3-pandas python3-requests python3-pyyaml python3-setuptools \
   sdl2-compat-devel SDL2_image-devel SDL2_ttf-devel \
-  php php-cli php-fpm php-mysqlnd php-pdo php-gd php-xml php-mbstring php-xdebug php-intl php-redis php-json composer
+  php php-cli php-fpm php-mysqlnd php-pdo php-gd php-xml php-mbstring php-xdebug php-intl php-redis php-json composer \
+  xorg-x11-server-Xvfb xorg-x11-xauth libX11 libXtst java-25-openjdk-devel
 
 RUN npm install -g pnpm yarn
 RUN mkdir /app && chown assistant:assistant /app
@@ -89,6 +90,9 @@ RUN herdr integration install pi \
   && herdr integration install claude
 # Skills
 RUN npx -y skills add herdrdev/herdr --skill herdr -g -y
+RUN npm install -g rea-agents && rea setup --yes --all-detected && sed -i '/^name:/a disable-model-invocation: true' \
+  /home/assistant/.agents/skills/reverse-engineer-anything/SKILL.md \
+  /home/assistant/.claude/skills/reverse-engineer-anything/SKILL.md
 # MCP preinstall
 ENV BLENDER_HOST="host.docker.internal"
 RUN uvx mcp-for-blender --help && npx -y chrome-devtools-mcp --help

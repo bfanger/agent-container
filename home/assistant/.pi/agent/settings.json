@@ -3,6 +3,7 @@
   "defaultModel": "qwen3.8-swift",
   "defaultProjectTrust": "always",
   "hideThinkingBlock": true,
+  "radiusIntroShown": true,
   "compaction": {
     "enabled": true,
     "reserveTokens": 8000,
