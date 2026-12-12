@@ -9,16 +9,17 @@
         "baseURL": "http://host.docker.internal:9931/v1"
       },
       "models": {
-        "qwen4-moe": {
-          "name": "Qwen 4 - 35B A3B - 200K",
+        "qwen4-strata": {
+          "name": "Qwen 4 - 35B A3B IQ3_S - 256K",
           "limit": {
-            "context": 200000,
-            "input": 200000,
+            "context": 256000,
+            "input": 256000,
             "output": 32000
           },
           "capabilities": {
             "input": [
-              "text"
+              "text",
+              "image"
             ]
           }
         },

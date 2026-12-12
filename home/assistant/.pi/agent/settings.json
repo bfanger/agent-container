@@ -15,7 +15,7 @@
     }
   },
   "enabledModels": [
-    "llama-swap/qwen4-moe",
+    "llama-swap/qwen4-strata",
     "llama-swap/qwen3.8-swift",
     "llama-swap/qwen3.8-context",
     "llama-swap/qwen3.8-vram",

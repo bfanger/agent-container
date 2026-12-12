@@ -6,10 +6,10 @@
       "apiKey": "none",
       "models": [
         {
-          "id": "qwen4-moe",
-          "name": "Qwen 4 - 35B A3B - 200K",
-          "input": ["text"],
-          "contextWindow": 200000,
+          "id": "qwen4-strata",
+          "name": "Qwen 4 - 35B A3B IQ3_S - 256K",
+          "input": ["text", "image"],
+          "contextWindow": 256000,
           "reasoning": true,
           "thinkingLevelMap": {
             "off": null,
