@@ -80,10 +80,14 @@ RUN /home/assistant/.config/nvim/neovim-docker-postinstall.sh
 RUN npm install -g @opencode/cli
 # Pi Agent
 COPY --chown=assistant:assistant ./home/assistant/.pi /home/assistant/.pi
-RUN npm install -g @earendil-works/pi-coding-agent && pi install npm:pi-agent-browser
+RUN npm install -g @earendil-works/pi-coding-agent \
+  && pi install npm:pi-agent-browser \
+  && pi install git:github.com/liquos/pi-llama-swap
 # little-coder
 ENV LITTLE_CODER_PERMISSION_MODE="accept-all"
-RUN npm install -g little-coder
+RUN npm install -g little-coder \
+  && mkdir -p ~/.config/little-coder/extensions \
+  && ln -s ~/.pi/agent/git/github.com/liquos/pi-llama-swap ~/.config/little-coder/extensions/pi-llama-swap
 # Herdr integrations
 RUN herdr integration install pi \
   && herdr integration install opencode \

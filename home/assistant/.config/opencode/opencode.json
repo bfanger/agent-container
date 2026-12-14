@@ -12,15 +12,23 @@
         "qwen4-strata": {
           "name": "Qwen 4 - 35B A3B IQ3_S - 256K",
           "limit": {
-            "context": 256000,
-            "input": 256000,
+            "context": 262144,
+            "input": 262144,
             "output": 32000
           },
           "capabilities": {
-            "input": [
-              "text",
-              "image"
-            ]
+            "input": ["text", "image"]
+          }
+        },
+        "inkling-2-mini": {
+          "name": "Inkling 2 Mini - 200K",
+          "limit": {
+            "context": 204800,
+            "input": 204800,
+            "output": 32000
+          },
+          "capabilities": {
+            "input": ["text", "image"]
           }
         },
         "qwen3.8-swift": {
@@ -31,10 +39,7 @@
             "output": 32000
           },
           "capabilities": {
-            "input": [
-              "text",
-              "image"
-            ]
+            "input": ["text", "image", "video"]
           }
         },
         "qwen3.8-context": {
@@ -45,24 +50,18 @@
             "output": 32000
           },
           "capabilities": {
-            "input": [
-              "text",
-              "image"
-            ]
+            "input": ["text", "image", "video"]
           }
         },
         "qwen3.8-vram": {
           "name": "Qwen 3.8 Low VRAM - 30K",
           "limit": {
-            "context": 30000,
-            "input": 30000,
+            "context": 32000,
+            "input": 32000,
             "output": 32000
           },
           "capabilities": {
-            "input": [
-              "text",
-              "image"
-            ]
+            "input": ["text", "image", "video"]
           }
         },
         "qwen3.8-cyber": {
@@ -73,10 +72,7 @@
             "output": 32000
           },
           "capabilities": {
-            "input": [
-              "text",
-              "image"
-            ]
+            "input": ["text", "image", "video"]
           }
         },
         "muse-glimmer": {
@@ -87,10 +83,7 @@
             "output": 32000
           },
           "capabilities": {
-            "input": [
-              "text",
-              "image"
-            ]
+            "input": ["text", "image", "video"]
           }
         },
         "luminescent-void": {
@@ -101,9 +94,7 @@
             "output": 32000
           },
           "capabilities": {
-            "input": [
-              "text"
-            ]
+            "input": ["text"]
           }
         }
       }
@@ -113,11 +104,7 @@
     "servers": {
       "playwright": {
         "type": "local",
-        "command": [
-          "npx",
-          "@playwright/mcp@latest",
-          "--browser=firefox"
-        ],
+        "command": ["npx", "@playwright/mcp@latest", "--browser=firefox"],
         "disabled": true
       }
     }
