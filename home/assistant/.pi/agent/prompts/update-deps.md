@@ -10,4 +10,4 @@ description: Update dependencies
 
 4. If it's a SvelteKit project run `npx svelte-kit sync`
 
-5. Run `pnpm audit` and if available run `pnpm run lint` and `pnpm run test`. Don't fix the reported issues, but give short report instead.
+5. Run `pnpm audit` and based on what is available run `pnpm run format`, `pnpm run lint`, `pnpm run build` and `pnpm run test`. Don't fix the reported issues, but give short report instead.
