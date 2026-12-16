@@ -5,6 +5,7 @@ models:
   qwen4-strata:
     name: Qwen 4 - 35B A3B IQ3_S
     description: Qwen 4 MoE IQ3_S
+    ttl: 1500
     capabilities:
       in: [text, image]
       tools: true
@@ -13,10 +14,11 @@ models:
       reasoning_levels: [low, high, xhigh]
     cmd: C:\Users\bfang\AppData\Local\Strata\components\control\0.1.78\bin\strata.cmd serve --profile C:\Users\bfang\.strata\qwen4-configuratie.json --port ${PORT}
 
-  # Inkling 2 Mini
+  # Inkling 2
   inkling-2-mini:
     name: Inkling 2 Mini
     description: Inkling 2 Mini IQ3_S
+    ttl: 1500
     capabilities:
       in: [text, image]
       tools: true
@@ -25,7 +27,7 @@ models:
       reasoning_levels: [low, high, xhigh]
     cmd: C:\Users\bfang\AppData\Local\Strata\components\control\0.1.78\bin\strata.cmd serve --profile C:\Users\bfang\.strata\inkling-configuratie.json --port ${PORT}
 
-  # Qwen3.8 27B
+  # Qwen3.8
   qwen3.8-swift:
     name: Qwen 3.8 Swift - MTP
     description: UkisAI Swift finetune, for faster reasoning and improved compression
@@ -67,6 +69,18 @@ models:
       reasoning_levels: [low, medium, xhigh]
     cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --load-mode none --no-mmproj-offload --cache-type-k q4_0 --cache-type-v q4_0 --cache-ram 4096 --reasoning-effort medium --model D:\ai-models\jegreene\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\jegreene\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-heretic-mmproj-F16.gguf --chat-template-file D:\ai-models\jegreene\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-heretic-chat-template.jinja --ctx-size 200000
 
+  qwen3.8-qfn:
+    name: Qwen 3.8 - Flash Next Q2_0
+    description: Qwen 3.8 - Flash Next GSQ RCO - Q2_0
+    ttl: 1500
+    capabilities:
+      in: [text, image]
+      tools: true
+      context: 204800
+    metadata:
+      reasoning_levels: [low, medium, high, xhigh]
+    cmd: C:\Users\bfang\AppData\Local\Strata\components\control\0.1.78\bin\strata.cmd serve --profile C:\Users\bfang\.strata\qfn-configuratie.json --port ${PORT}
+
   # Meta's Muse Glimmer 30B
   muse-glimmer:
     name: Muse Glimmer
@@ -82,6 +96,7 @@ models:
   luminescent-void:
     name: Luminescent-Void 31B
     description: Gemma 4 finetune - non coding
+    ttl: 1500
     capabilities:
       tools: true
       context: 30000

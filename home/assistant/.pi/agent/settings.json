@@ -4,6 +4,7 @@
   "defaultProjectTrust": "always",
   "hideThinkingBlock": true,
   "radiusIntroShown": true,
+  "enabledModels": ["llama-swap/*"],
   "compaction": {
     "enabled": true,
     "reserveTokens": 8000,
