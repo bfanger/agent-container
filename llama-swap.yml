@@ -14,19 +14,6 @@ models:
       reasoning_levels: [low, high, xhigh]
     cmd: C:\Users\bfang\AppData\Local\Strata\components\control\0.1.78\bin\strata.cmd serve --profile C:\Users\bfang\.strata\qwen4-configuratie.json --port ${PORT}
 
-  # Inkling 2
-  inkling-2-mini:
-    name: Inkling 2 Mini
-    description: Inkling 2 Mini IQ3_S
-    ttl: 1500
-    capabilities:
-      in: [text, image]
-      tools: true
-      context: 204800
-    metadata:
-      reasoning_levels: [low, high, xhigh]
-    cmd: C:\Users\bfang\AppData\Local\Strata\components\control\0.1.78\bin\strata.cmd serve --profile C:\Users\bfang\.strata\inkling-configuratie.json --port ${PORT}
-
   # Qwen3.8
   qwen3.8-swift:
     name: Qwen 3.8 Swift - MTP
@@ -57,7 +44,7 @@ models:
       context: 32000
     metadata:
       reasoning_levels: [low, medium, xhigh]
-    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --load-mode none --no-mmproj-offload --cache-type-k q4_0 --cache-type-v q4_0 --cache-ram 2048 --reasoning-effort medium --no-reasoning-preserve --model D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\mmproj-Qwen3.8-27B-BF16.gguf --ctx-size 30000
+    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --load-mode none --no-mmproj-offload --cache-type-k q4_0 --cache-type-v q4_0 --cache-ram 2048 --reasoning-effort medium --no-reasoning-preserve --model D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\ISTA-DASLab\Qwen3.8-27B-GSQ-RCO-GGUF\mmproj-Qwen3.8-27B-BF16.gguf --ctx-size 32000
   qwen3.8-cyber:
     name: Qwen 3.8 - Cyber
     description: Cyber Security assistant
@@ -69,18 +56,6 @@ models:
       reasoning_levels: [low, medium, xhigh]
     cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --load-mode none --no-mmproj-offload --cache-type-k q4_0 --cache-type-v q4_0 --cache-ram 4096 --reasoning-effort medium --model D:\ai-models\jegreene\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-IQ3_XXS-mtp.gguf --mmproj D:\ai-models\jegreene\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-heretic-mmproj-F16.gguf --chat-template-file D:\ai-models\jegreene\Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF\Swift-1.5-Qwen3.8-27B-heretic-chat-template.jinja --ctx-size 200000
 
-  qwen3.8-qfn:
-    name: Qwen 3.8 - Flash Next Q2_0
-    description: Qwen 3.8 - Flash Next GSQ RCO - Q2_0
-    ttl: 1500
-    capabilities:
-      in: [text, image]
-      tools: true
-      context: 204800
-    metadata:
-      reasoning_levels: [low, medium, high, xhigh]
-    cmd: C:\Users\bfang\AppData\Local\Strata\components\control\0.1.78\bin\strata.cmd serve --profile C:\Users\bfang\.strata\qfn-configuratie.json --port ${PORT}
-
   # Meta's Muse Glimmer 30B
   muse-glimmer:
     name: Muse Glimmer
@@ -88,10 +63,10 @@ models:
     capabilities:
       in: [text, image, video]
       tools: true
-      context: 131000
+      context: 100000
     metadata:
-      reasoning_levels: [none, minimal, low, medium, high, xhigh]
-    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 64 --load-mode none --no-mmproj-offload --model D:\ai-models\unsloth\Muse-Glimmer-30B-GGUF\Muse-Glimmer-30B-UD-IQ3_XXS.gguf --mmproj D:\ai-models\unsloth\Muse-Glimmer-30B-GGUF\mmproj-kquant.gguf --ctx-size 131000
+      reasoning_levels: [low, medium, high, xhigh]
+    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 64 --load-mode none --no-mmproj-offload --model D:\ai-models\unsloth\Muse-Glimmer-1.5-30B-GGUF\Muse-Glimmer-1.5-30B-UD-IQ3_XXS.gguf --mmproj D:\ai-models\unsloth\Muse-Glimmer-1.5-30B-GGUF\mmproj-Muse-Glimmer-1.5-30B-BF16.gguf --ctx-size 100000
 
   luminescent-void:
     name: Luminescent-Void 31B

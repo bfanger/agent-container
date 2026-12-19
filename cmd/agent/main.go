@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -387,6 +388,13 @@ func startClaudeProxy() error {
 				r.Out.Host = target.Host
 			},
 			FlushInterval: -1,
+			ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
+				if errors.Is(err, context.Canceled) {
+					return
+				}
+				fmt.Fprintf(os.Stderr, "claude proxy error: %v\n", err)
+				w.WriteHeader(http.StatusBadGateway)
+			},
 		},
 		failed: make(chan error, 1),
 	}

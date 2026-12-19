@@ -3,6 +3,7 @@
   "installMethod": "native",
   "hasSeenAutoDefaultNotice": true,
   "hasSeenAutoDefaultNudge": true,
+  "diffSidebarOpen": false,
   "customApiKeyResponses": {
     "approved": ["sk-not-a-real-key"],
     "rejected": []

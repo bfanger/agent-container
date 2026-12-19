@@ -10,7 +10,7 @@
       },
       "models": {
         "qwen4-strata": {
-          "name": "Qwen 4 - 35B A3B IQ3_S - 256K",
+          "name": "Qwen 4 - 35B A3B IQ3_S",
           "limit": {
             "context": 262144,
             "input": 262144,
@@ -20,19 +20,8 @@
             "input": ["text", "image"]
           }
         },
-        "inkling-2-mini": {
-          "name": "Inkling 2 Mini - 200K",
-          "limit": {
-            "context": 204800,
-            "input": 204800,
-            "output": 32000
-          },
-          "capabilities": {
-            "input": ["text", "image"]
-          }
-        },
         "qwen3.8-swift": {
-          "name": "Qwen 3.8 Swift - MTP 100K",
+          "name": "Qwen 3.8 Swift - MTP",
           "limit": {
             "context": 100000,
             "input": 100000,
@@ -43,7 +32,7 @@
           }
         },
         "qwen3.8-context": {
-          "name": "Qwen 3.8 Context - 200K",
+          "name": "Qwen 3.8 Context",
           "limit": {
             "context": 200000,
             "input": 200000,
@@ -54,7 +43,7 @@
           }
         },
         "qwen3.8-vram": {
-          "name": "Qwen 3.8 Low VRAM - 30K",
+          "name": "Qwen 3.8 Low VRAM",
           "limit": {
             "context": 32000,
             "input": 32000,
@@ -65,7 +54,7 @@
           }
         },
         "qwen3.8-cyber": {
-          "name": "Qwen 3.8 - Cyber 200K",
+          "name": "Qwen 3.8 - Cyber",
           "limit": {
             "context": 200000,
             "input": 200000,
@@ -76,10 +65,10 @@
           }
         },
         "muse-glimmer": {
-          "name": "Muse Glimmer - 131K",
+          "name": "Muse Glimmer",
           "limit": {
-            "context": 131000,
-            "input": 131000,
+            "context": 100000,
+            "input": 100000,
             "output": 32000
           },
           "capabilities": {
@@ -87,7 +76,7 @@
           }
         },
         "luminescent-void": {
-          "name": "Luminescent-Void 31B 30K",
+          "name": "Luminescent-Void 31B",
           "limit": {
             "context": 30000,
             "input": 30000,
