@@ -6,9 +6,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
-	"io"
 	"io/fs"
-	"net"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
@@ -236,7 +234,7 @@ func getMountPaths(subpath string) []string {
 		"build":        true,
 	}
 
-	filepath.WalkDir(subpath, func(path string, info fs.DirEntry, err error) error {
+	_ = filepath.WalkDir(subpath, func(path string, info fs.DirEntry, err error) error {
 		if err != nil || !info.IsDir() {
 			return nil
 		}
@@ -304,31 +302,18 @@ func runDocker(args ...string) {
 	}
 }
 
-// proxy server, but no error handling, as that would pollute the tty docker session.
+// proxy server, but errors are swallowed, as they would pollute the tty docker session.
 func proxyServer(target string) {
-	proxy, err := net.Listen("tcp", ":9931")
-	if err != nil {
+	proxy := &httputil.ReverseProxy{
+		Rewrite:       func(r *httputil.ProxyRequest) { r.SetURL(&url.URL{Scheme: "http", Host: target}) },
+		FlushInterval: -1,
+		ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
+			w.WriteHeader(http.StatusBadGateway)
+		},
+	}
+	if err := http.ListenAndServe(":9931", proxy); err != nil {
 		fmt.Fprintf(os.Stderr, "failed to start proxy: %v\n", err)
 		os.Exit(1)
-	}
-	for {
-		conn, err := proxy.Accept()
-		if err != nil {
-			panic(err)
-		}
-		go func(client net.Conn) {
-			defer client.Close()
-			dialer := net.Dialer{Timeout: 10 * time.Second}
-			server, err := dialer.Dial("tcp", target)
-			if err != nil {
-				return
-			}
-			defer server.Close()
-			go func() {
-				_, _ = io.Copy(server, client)
-			}()
-			_, _ = io.Copy(client, server)
-		}(conn)
 	}
 }
 
@@ -346,7 +331,7 @@ func isOpenApiV1Available() bool {
 		return false
 	}
 	_ = resp.Body.Close()
-	return resp.StatusCode == 200
+	return resp.StatusCode == http.StatusOK
 }
 
 func isClaudeProxyAvailable() bool {
@@ -362,7 +347,7 @@ func isClaudeProxyAvailable() bool {
 		return false
 	}
 	_ = resp.Body.Close()
-	return resp.StatusCode == 200
+	return resp.StatusCode == http.StatusOK
 }
 
 func isDockerRunning() bool {
@@ -409,13 +394,11 @@ func startClaudeProxy() error {
 	if err != nil {
 		return err
 	}
-	target, _ := url.Parse("https://api.anthropic.com")
 	proxy := &ClaudeProxy{
 		credentialPath: filepath.Join(home, ".claude", ".credentials.json"),
 		upstream: &httputil.ReverseProxy{
 			Rewrite: func(r *httputil.ProxyRequest) {
-				r.SetURL(target)
-				r.Out.Host = target.Host
+				r.SetURL(&url.URL{Scheme: "https", Host: "api.anthropic.com"})
 			},
 			FlushInterval: -1,
 			ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
@@ -451,7 +434,7 @@ func startClaudeProxy() error {
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 		if srv.Shutdown(ctx) != nil {
-			srv.Close()
+			_ = srv.Close()
 		}
 		return err
 	}
