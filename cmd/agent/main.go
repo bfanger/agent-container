@@ -24,6 +24,7 @@ import (
 )
 
 func main() {
+
 	dry := flag.Bool("dry", false, "print docker command without running")
 	dockerDesktop := new(false)
 	if runtime.GOOS == "windows" {
@@ -41,21 +42,28 @@ func main() {
 
 	flag.Parse()
 
-	wg := sync.WaitGroup{}
-	defer wg.Wait()
+	env := map[string]string{
+		"ANTHROPIC_API_KEY":  "sk-not-a-real-key",
+		"ANTHROPIC_BASE_URL": "http://host.docker.internal:9931",
+	}
 
+	wg := sync.WaitGroup{}
 	if *proxy != "" && !isOpenApiV1Available() {
 		fmt.Printf("Starting HTTP proxy :9931 to %s\n", *proxy)
 		go proxyServer(*proxy)
 	}
 
-	if *claudeProxy && !isClaudeProxyAvailable() {
-		fmt.Println("Starting Claude proxy :9911...")
-		go func() {
-			if err := startClaudeProxy(); err != nil {
-				fmt.Fprintf(os.Stderr, "Claude proxy stopped: %v\n", err)
-			}
-		}()
+	if *claudeProxy {
+		env["ANTHROPIC_BASE_URL"] = "http://host.docker.internal:9911"
+
+		if !isClaudeProxyAvailable() {
+			fmt.Println("Starting Claude proxy :9911...")
+			go func() {
+				if err := startClaudeProxy(); err != nil {
+					fmt.Fprintf(os.Stderr, "Claude proxy stopped: %v\n", err)
+				}
+			}()
+		}
 	}
 
 	if *config != "" && !isOpenApiV1Available() {
@@ -78,14 +86,20 @@ func main() {
 		panic(err)
 	}
 
-	if !*noGit && !isInsideGitRepo(projectPath) {
+	homeDir, _ := os.UserHomeDir()
+	mountProject := homeDir == "" || !strings.EqualFold(filepath.Clean(projectPath), filepath.Clean(homeDir))
+
+	if mountProject && !*noGit && !isInsideGitRepo(projectPath) {
 		fmt.Fprintln(os.Stderr, "Error: not inside a git project. Add --no-git to continue.")
 		os.Exit(1)
 	}
 
 	projectSlug := filepath.Base(projectPath)
 
-	mountPaths := getMountPaths(projectPath)
+	var mountPaths []string
+	if mountProject {
+		mountPaths = getMountPaths(projectPath)
+	}
 
 	invalid := regexp.MustCompile(`[^a-zA-Z0-9]`)
 	volume := "agent_" + invalid.ReplaceAllString(projectSlug, "_")
@@ -103,11 +117,6 @@ func main() {
 		runDocker(prepareArgs...)
 	}
 
-	anthropicPort := 9931
-	if *claudeProxy {
-		anthropicPort = 9911
-	}
-
 	runArgs := []string{
 		"run",
 		"--init",
@@ -115,11 +124,16 @@ func main() {
 		"-it",
 		"-P",
 		"--user", "1000:1000",
-		"--env", "ANTHROPIC_API_KEY=sk-not-a-real-key",
-		"--env", fmt.Sprintf("ANTHROPIC_BASE_URL=http://host.docker.internal:%d", anthropicPort),
-		fmt.Sprintf("--volume=%s:/app/%s", projectPath, projectSlug),
-		"--workdir", fmt.Sprintf("/app/%s", projectSlug),
+	}
 
+	if mountProject {
+		runArgs = append(runArgs,
+			fmt.Sprintf("--volume=%s:/app/%s", projectPath, projectSlug),
+			"--workdir", fmt.Sprintf("/app/%s", projectSlug),
+		)
+	}
+
+	runArgs = append(runArgs,
 		fmt.Sprintf("--label=traefik.http.routers.%s.rule=Host(`%s.localhost`)", subdomain, subdomain),
 		fmt.Sprintf("--label=traefik.http.routers.%s.service=%s", subdomain, subdomain),
 		fmt.Sprintf("--label=traefik.http.services.%s.loadbalancer.server.port=5173", subdomain),
@@ -133,7 +147,7 @@ func main() {
 		fmt.Sprintf("--label=traefik.http.routers.%s-laravel.entrypoints=laravel", subdomain),
 		fmt.Sprintf("--label=traefik.http.routers.%s-laravel.service=%s-laravel", subdomain, subdomain),
 		fmt.Sprintf("--label=traefik.http.services.%s-laravel.loadbalancer.server.port=8000", subdomain),
-	}
+	)
 
 	if runtime.GOOS == "linux" {
 		runArgs = append(runArgs, "--add-host=host.docker.internal:host-gateway")
@@ -145,18 +159,34 @@ func main() {
 			fmt.Sprintf("type=volume,src=%s,volume-subpath=%s,destination=/app/%s/%s", volume, path, projectSlug, path),
 		)
 	}
-	if *noGit && isDir(filepath.Join(projectPath, ".git")) {
+	if mountProject && *noGit && isDir(filepath.Join(projectPath, ".git")) {
 		fmt.Fprintln(os.Stderr, "Error: Use --no-git only when the folder doesn't have a .git folder.")
 		os.Exit(1)
 	}
-	if !*writableGit && isDir(filepath.Join(projectPath, ".git")) {
+	if mountProject && !*writableGit && isDir(filepath.Join(projectPath, ".git")) {
 		runArgs = append(runArgs,
 			"--mount",
 			fmt.Sprintf("type=bind,src=%s,destination=/app/%s/.git,readonly", filepath.Join(projectPath, ".git"), projectSlug),
 		)
 	}
 
+	command := flag.Args()
+	if len(command) > 0 {
+		env["TERM"] = "xterm-256color"
+		env["COLORTERM"] = "truecolor"
+	}
+	envRegex := regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*=`)
+	for len(command) > 0 && envRegex.MatchString(command[0]) {
+		key, value, _ := strings.Cut(command[0], "=")
+		env[key] = value
+		command = command[1:]
+	}
+	for key, value := range env {
+		runArgs = append(runArgs, "--env", key+"="+value)
+	}
 	runArgs = append(runArgs, "agent")
+	runArgs = append(runArgs, "/home/assistant/.config/init.sh")
+	runArgs = append(runArgs, command...)
 
 	if *dry {
 		fmt.Println("docker " + strings.Join(runArgs, "\n  "))
