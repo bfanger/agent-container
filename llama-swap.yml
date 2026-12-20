@@ -1,11 +1,25 @@
 globalTTL: 600
+includeAliasesInList: true
 store:
   path: D:\ai-models\llama-swap.sqlite
 
 models:
   # Qwen 4
+  qwen4-basalt:
+    name: Qwen 4 - 35B A3B IQ3_S - Basalt
+    aliases: [qwen4-default]
+    description: Qwen 4 MoE IQ3_S
+    ttl: 1500
+    capabilities:
+      in: [text, image]
+      tools: true
+      context: 262144
+    metadata:
+      reasoning_levels: [low, high, xhigh]
+    cmd: C:\Users\bfang\Projects\basalt\bin\basalt.exe serve --port ${PORT} --model D:/ai-models/basalt/Qwen4-35B-A3B-NVFP4.basalt --alias qwen4 --gpu 0 --kv int8 --max-context 262144 --kv-resident 32768 --vision dynamic --fit-max-tokens --reasoning-effort high --allowed-host host.docker.internal --allowed-host pc.local
+
   qwen4-strata:
-    name: Qwen 4 - 35B A3B IQ3_S
+    name: Qwen 4 - 35B A3B IQ3_S - Basalt
     description: Qwen 4 MoE IQ3_S
     ttl: 1500
     capabilities:
@@ -19,6 +33,7 @@ models:
   # Qwen3.8
   qwen3.8-swift:
     name: Qwen 3.8 Swift - MTP
+    aliases: [qwen3-default]
     description: UkisAI Swift finetune, for faster reasoning and improved compression
     capabilities:
       in: [text, image, video]

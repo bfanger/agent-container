@@ -1,6 +1,6 @@
 {
   "defaultProvider": "llama-swap",
-  "defaultModel": "qwen4-strata",
+  "defaultModel": "qwen4-default",
   "defaultProjectTrust": "always",
   "hideThinkingBlock": true,
   "radiusIntroShown": true,
