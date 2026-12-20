@@ -103,6 +103,11 @@ func main() {
 		runDocker(prepareArgs...)
 	}
 
+	anthropicPort := 9931
+	if *claudeProxy {
+		anthropicPort = 9911
+	}
+
 	runArgs := []string{
 		"run",
 		"--init",
@@ -110,6 +115,8 @@ func main() {
 		"-it",
 		"-P",
 		"--user", "1000:1000",
+		"--env", "ANTHROPIC_API_KEY=sk-not-a-real-key",
+		"--env", fmt.Sprintf("ANTHROPIC_BASE_URL=http://host.docker.internal:%d", anthropicPort),
 		fmt.Sprintf("--volume=%s:/app/%s", projectPath, projectSlug),
 		"--workdir", fmt.Sprintf("/app/%s", projectSlug),
 
@@ -130,13 +137,6 @@ func main() {
 
 	if runtime.GOOS == "linux" {
 		runArgs = append(runArgs, "--add-host=host.docker.internal:host-gateway")
-	}
-
-	if *claudeProxy {
-		runArgs = append(runArgs,
-			"--env", "ANTHROPIC_API_KEY=sk-not-a-real-key",
-			"--env", "ANTHROPIC_BASE_URL=http://host.docker.internal:9911",
-		)
 	}
 
 	for _, path := range mountPaths {
