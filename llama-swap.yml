@@ -1,4 +1,6 @@
 globalTTL: 600
+store:
+  path: D:\ai-models\llama-swap.sqlite
 
 models:
   # Qwen 4
