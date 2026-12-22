@@ -35,6 +35,7 @@ func main() {
 	flag.Bool("claude-proxy", config.ClaudeProxy, "Autostart Claude subscription proxy on 9911")
 	flag.Bool("writable-git", config.WritableGit, "Allow write access to the .git folder (default: readonly)")
 	flag.Bool("no-git", config.NoGit, "Allow starting in a folder without git")
+	flag.String("harness", config.Harness, "Run this command in Herdr at start up (example: pi)")
 	configFile := flag.String("config", "", "Load options from config file. (default: ~/.agent-container.json)")
 	noConfig := flag.Bool("no-config", false, "Skip config file")
 	flag.Parse()
@@ -156,6 +157,10 @@ func main() {
 			"--mount",
 			fmt.Sprintf("type=bind,src=%s,destination=/app/%s/.git,readonly", filepath.Join(projectPath, ".git"), projectSlug),
 		)
+	}
+
+	if config.Harness != "" {
+		env["INIT_HERDR"] = config.Harness
 	}
 
 	command := flag.Args()

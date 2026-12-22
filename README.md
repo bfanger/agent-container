@@ -46,6 +46,7 @@ All defaults are false or ""
 | `proxy`          | string  | Autostart http proxy on 9931. format: `host:port`                                        |
 | `claude-proxy`   | boolean | Autostart Claude subscription proxy on 9911                                              |
 | `writable-git`   | boolean | Allow write access to the .git folder                                                    |
+| `harness`        | string  | Run this command in Herdr at start up (e.g. `pi`)                                        |
 
 Run `agent --help` to see all options
 

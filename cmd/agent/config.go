@@ -17,6 +17,7 @@ type Config struct {
 	ClaudeProxy   bool   `json:"claude-proxy"`
 	WritableGit   bool   `json:"writable-git"`
 	NoGit         bool   `json:"no-git"`
+	Harness       string `json:"harness"`
 	Dry           bool   `json:"dry"`
 }
 
