@@ -1,7 +1,7 @@
 package main
 
 import (
-	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -17,79 +17,72 @@ import (
 	"runtime"
 	"slices"
 	"strings"
-	"sync"
 	"time"
 )
 
 func main() {
+	config := Config{}
 
-	dry := flag.Bool("dry", false, "print docker command without running")
-	dockerDesktop := new(false)
+	flag.Bool("dry", config.Dry, "print docker command without running")
 	if runtime.GOOS == "windows" {
-		dockerDesktop = flag.Bool("docker-desktop", false, "Autostart Docker Desktop")
+		flag.Bool("docker-desktop", config.DockerDesktop, "Autostart Docker Desktop")
 	}
-	orbstack := new(false)
 	if runtime.GOOS == "darwin" {
-		orbstack = flag.Bool("orbstack", false, "Autostart OrbStack")
+		flag.Bool("orbstack", config.Orbstack, "Autostart OrbStack")
 	}
-	config := flag.String("llama-swap", "", "Autostart llama-swap using this config")
-	proxy := flag.String("proxy", "", "Autostart proxy on 9931 to [host]:[port]")
-	claudeProxy := flag.Bool("claude-proxy", false, "Autostart Claude subscription proxy on 9911")
-	writableGit := flag.Bool("writable-git", false, "Allow write access to the .git folder (default: readonly)")
-	noGit := flag.Bool("no-git", false, "Allow starting in a folder without git")
-
+	flag.String("llama-swap", config.LlamaSwap, "Autostart llama-swap using this config")
+	flag.String("proxy", config.Proxy, "Autostart http proxy on 9931. format: host:port")
+	flag.Bool("claude-proxy", config.ClaudeProxy, "Autostart Claude subscription proxy on 9911")
+	flag.Bool("writable-git", config.WritableGit, "Allow write access to the .git folder (default: readonly)")
+	flag.Bool("no-git", config.NoGit, "Allow starting in a folder without git")
+	configFile := flag.String("config", "", "Load options from config file. (default: ~/.agent-container.json)")
+	noConfig := flag.Bool("no-config", false, "Skip config file")
 	flag.Parse()
 
-	env := map[string]string{
-		"ANTHROPIC_API_KEY":  "sk-not-a-real-key",
-		"ANTHROPIC_BASE_URL": "http://host.docker.internal:9931",
+	homeDir, _ := os.UserHomeDir()
+	file := *configFile
+	if file == "" && !*noConfig && homeDir != "" {
+		file = filepath.Join(homeDir, ".agent-container.json")
 	}
-
-	wg := sync.WaitGroup{}
-	if *proxy != "" && !isOpenApiV1Available() {
-		fmt.Printf("Starting HTTP proxy :9931 to %s\n", *proxy)
-		go proxyServer(*proxy)
-	}
-
-	if *claudeProxy {
-		env["ANTHROPIC_BASE_URL"] = "http://host.docker.internal:9911"
-
-		if !isClaudeProxyAvailable() {
-			fmt.Println("Starting Claude proxy :9911...")
-			go func() {
-				if err := startClaudeProxy(); err != nil {
-					fmt.Fprintf(os.Stderr, "Claude proxy stopped: %v\n", err)
-				}
-			}()
+	if file != "" {
+		err := config.applyConfigJSON(file)
+		isOptional := *configFile == ""
+		if err != nil && (!isOptional || !errors.Is(err, fs.ErrNotExist)) {
+			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
+			os.Exit(1)
 		}
 	}
-
-	if *config != "" && !isOpenApiV1Available() {
-		fmt.Println("Starting llama-swap...")
-		wg.Go(func() { startLlamaSwap(*config) })
-	}
-
-	if *dockerDesktop && !isDockerRunning() {
-		fmt.Println("Starting Docker Desktop...")
-		startDockerDesktop()
-	}
-
-	if *orbstack && !isDockerRunning() {
-		fmt.Println("Starting OrbStack...")
-		startOrbStack()
-	}
+	config.applyFlags(flag.CommandLine)
 
 	projectPath, err := os.Getwd()
 	if err != nil {
 		panic(err)
 	}
 
-	homeDir, _ := os.UserHomeDir()
 	mountProject := homeDir == "" || !strings.EqualFold(filepath.Clean(projectPath), filepath.Clean(homeDir))
 
-	if mountProject && !*noGit && !isInsideGitRepo(projectPath) {
+	if mountProject && !config.NoGit && !isInsideGitRepo(projectPath) {
 		fmt.Fprintln(os.Stderr, "Error: not inside a git project. Add --no-git to continue.")
 		os.Exit(1)
+	}
+
+	if mountProject && config.NoGit && isDir(filepath.Join(projectPath, ".git")) {
+		fmt.Fprintln(os.Stderr, "Error: Use --no-git only when the folder doesn't have a .git folder.")
+		os.Exit(1)
+	}
+
+	env := map[string]string{
+		"ANTHROPIC_API_KEY":  "sk-not-a-real-key",
+		"ANTHROPIC_BASE_URL": "http://host.docker.internal:9931",
+	}
+
+	if config.ClaudeProxy {
+		env["ANTHROPIC_BASE_URL"] = "http://host.docker.internal:9911"
+	}
+
+	if !config.Dry {
+		// With a command, only its output should be printed.
+		startServices(config, len(flag.Args()) > 0)
 	}
 
 	projectSlug := filepath.Base(projectPath)
@@ -100,19 +93,20 @@ func main() {
 	}
 
 	invalid := regexp.MustCompile(`[^a-zA-Z0-9]`)
-	volume := "agent_" + invalid.ReplaceAllString(projectSlug, "_")
+	// The hash prevents projects with the same folder name from sharing a volume.
+	hash := sha256.Sum256([]byte(projectPath))
+	volume := fmt.Sprintf("agent_%s_%x", invalid.ReplaceAllString(projectSlug, "_"), hash[:4])
 	subdomain := strings.Trim(invalid.ReplaceAllString(projectSlug, "-"), "-")
 
-	if len(mountPaths) != 0 && !*dry {
-		joinedPaths := strings.Join(mountPaths, " ")
+	if len(mountPaths) != 0 && !config.Dry {
 		prepareArgs := []string{
 			"run", "--rm",
 			"--mount", fmt.Sprintf("src=%s,destination=/mnt", volume),
 			"--workdir", "/mnt",
 			"alpine", "sh", "-c",
-			fmt.Sprintf("mkdir -p %s && chown 1000:1000 %s", joinedPaths, joinedPaths),
+			`mkdir -p -- "$@" && chown 1000:1000 -- "$@"`, "sh",
 		}
-		runDocker(prepareArgs...)
+		runDocker(append(prepareArgs, mountPaths...)...)
 	}
 
 	runArgs := []string{
@@ -157,11 +151,7 @@ func main() {
 			fmt.Sprintf("type=volume,src=%s,volume-subpath=%s,destination=/app/%s/%s", volume, path, projectSlug, path),
 		)
 	}
-	if mountProject && *noGit && isDir(filepath.Join(projectPath, ".git")) {
-		fmt.Fprintln(os.Stderr, "Error: Use --no-git only when the folder doesn't have a .git folder.")
-		os.Exit(1)
-	}
-	if mountProject && !*writableGit && isDir(filepath.Join(projectPath, ".git")) {
+	if mountProject && !config.WritableGit && isDir(filepath.Join(projectPath, ".git")) {
 		runArgs = append(runArgs,
 			"--mount",
 			fmt.Sprintf("type=bind,src=%s,destination=/app/%s/.git,readonly", filepath.Join(projectPath, ".git"), projectSlug),
@@ -186,10 +176,47 @@ func main() {
 	runArgs = append(runArgs, "/home/assistant/.config/init.sh")
 	runArgs = append(runArgs, command...)
 
-	if *dry {
+	if config.Dry {
 		fmt.Println("docker " + strings.Join(runArgs, "\n  "))
 	} else {
 		runDocker(runArgs...)
+	}
+}
+
+// startServices starts the configured services that are not running yet.
+func startServices(config Config, quiet bool) {
+	logf := func(format string, args ...any) {
+		if !quiet {
+			fmt.Printf(format, args...)
+		}
+	}
+	if config.Proxy != "" && !isOpenApiV1Available() {
+		logf("Starting HTTP proxy :9931 to %s\n", config.Proxy)
+		go proxyServer(config.Proxy)
+	}
+
+	if config.ClaudeProxy && !isClaudeProxyAvailable() {
+		logf("Starting Claude proxy :9911...\n")
+		go func() {
+			if err := startClaudeProxy(); err != nil {
+				fmt.Fprintf(os.Stderr, "Claude proxy stopped: %v\n", err)
+			}
+		}()
+	}
+
+	if config.LlamaSwap != "" && !isOpenApiV1Available() {
+		logf("Starting llama-swap...\n")
+		startLlamaSwap(config.LlamaSwap)
+	}
+
+	if runtime.GOOS == "windows" && config.DockerDesktop && !isDockerRunning() {
+		logf("Starting Docker Desktop...\n")
+		startDockerDesktop()
+	}
+
+	if runtime.GOOS == "darwin" && config.Orbstack && !isDockerRunning() {
+		logf("Starting OrbStack...\n")
+		startOrbStack()
 	}
 }
 
@@ -334,22 +361,6 @@ func isOpenApiV1Available() bool {
 	return resp.StatusCode == http.StatusOK
 }
 
-func isClaudeProxyAvailable() bool {
-	req, err := http.NewRequest(http.MethodGet, "http://localhost:9911/v1/models", nil)
-	if err != nil {
-		return false
-	}
-	req.Header.Set("X-Api-Key", "sk-not-a-real-key")
-	req.Header.Set("Anthropic-Version", "2023-06-01")
-	client := http.Client{Timeout: 5 * time.Second}
-	resp, err := client.Do(req)
-	if err != nil {
-		return false
-	}
-	_ = resp.Body.Close()
-	return resp.StatusCode == http.StatusOK
-}
-
 func isDockerRunning() bool {
 	cmd := exec.Command("docker", "info")
 	return cmd.Run() == nil
@@ -387,172 +398,4 @@ func startOrbStack() {
 	for !isDockerRunning() {
 		time.Sleep(1 * time.Second)
 	}
-}
-
-func startClaudeProxy() error {
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return err
-	}
-	proxy := &ClaudeProxy{
-		credentialPath: filepath.Join(home, ".claude", ".credentials.json"),
-		upstream: &httputil.ReverseProxy{
-			Rewrite: func(r *httputil.ProxyRequest) {
-				r.SetURL(&url.URL{Scheme: "https", Host: "api.anthropic.com"})
-			},
-			FlushInterval: -1,
-			ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
-				if errors.Is(err, context.Canceled) {
-					return
-				}
-				fmt.Fprintf(os.Stderr, "claude proxy error: %v\n", err)
-				w.WriteHeader(http.StatusBadGateway)
-			},
-		},
-		failed: make(chan error, 1),
-	}
-	if _, err := proxy.token(); err != nil {
-		return err
-	}
-
-	mux := http.NewServeMux()
-	mux.Handle("POST /v1/messages", proxy)
-	mux.Handle("POST /v1/messages/count_tokens", proxy)
-	mux.Handle("GET /v1/models", proxy)
-	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		http.Error(w, http.StatusText(http.StatusBadGateway), http.StatusBadGateway)
-	})
-
-	srv := &http.Server{Addr: ":9911", Handler: mux}
-	served := make(chan error, 1)
-	go func() { served <- srv.ListenAndServe() }()
-
-	select {
-	case err := <-served:
-		return err
-	case err := <-proxy.failed:
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer cancel()
-		if srv.Shutdown(ctx) != nil {
-			_ = srv.Close()
-		}
-		return err
-	}
-}
-
-type ClaudeProxy struct {
-	upstream *httputil.ReverseProxy
-	failed   chan error
-
-	credentialPath        string
-	credentialMutex       sync.Mutex
-	credentialTime        time.Time
-	credentialAccessToken string
-	credentialExpiresAt   time.Time
-}
-
-func (c *ClaudeProxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	if r.Header.Get("X-Api-Key") == "sk-not-a-real-key" {
-		token, err := c.token()
-		if err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			http.Error(w, http.StatusText(http.StatusBadGateway), http.StatusBadGateway)
-			select {
-			case c.failed <- err:
-			default:
-			}
-			return
-		}
-		r = r.Clone(r.Context())
-		r.Header.Del("X-Api-Key")
-		r.Header.Set("Authorization", "Bearer "+token)
-		r.Header.Add("Anthropic-Beta", "oauth-2025-04-20")
-	}
-	c.upstream.ServeHTTP(w, r)
-}
-
-func (c *ClaudeProxy) token() (string, error) {
-	c.credentialMutex.Lock()
-	defer c.credentialMutex.Unlock()
-
-	if err := c.autoReload(); err != nil {
-		return "", err
-	}
-	if time.Until(c.credentialExpiresAt) >= 5*time.Second {
-		return c.credentialAccessToken, nil
-	}
-
-	if wait := time.Until(c.credentialExpiresAt.Add(5 * time.Second)); wait > 0 {
-		time.Sleep(wait)
-
-		if err := c.autoReload(); err != nil {
-			return "", err
-		}
-		if time.Until(c.credentialExpiresAt) >= 5*time.Second {
-			return c.credentialAccessToken, nil
-		}
-	}
-
-	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
-	defer cancel()
-	cmd := exec.CommandContext(ctx, "claude", "-p", "ok",
-		"--model", "haiku",
-		"--tools", "",
-		"--strict-mcp-config",
-		"--disable-slash-commands",
-		"--no-session-persistence",
-	)
-	cmd.Dir = os.TempDir()
-	out, err := cmd.CombinedOutput()
-	if err == nil {
-		err = c.autoReload()
-	}
-	if err == nil && time.Until(c.credentialExpiresAt) < 5*time.Second {
-		err = fmt.Errorf("token not renewed")
-	}
-	if err != nil {
-		return "", fmt.Errorf("token refresh failed: %w: %s", err, strings.TrimSpace(string(out)))
-	}
-	return c.credentialAccessToken, nil
-}
-
-func (c *ClaudeProxy) autoReload() error {
-	info, err := os.Stat(c.credentialPath)
-	if err != nil {
-		return fmt.Errorf("reading credentials failed: %w", err)
-	}
-	if info.ModTime().Equal(c.credentialTime) {
-		return nil
-	}
-	if err := c.load(); err != nil {
-		return err
-	}
-	c.credentialTime = info.ModTime()
-	return nil
-}
-
-func (c *ClaudeProxy) load() error {
-	data, err := os.ReadFile(c.credentialPath)
-	if err != nil {
-		return fmt.Errorf("reading credentials failed: %w", err)
-	}
-	var file struct {
-		ClaudeAiOauth struct {
-			AccessToken string `json:"accessToken"`
-			ExpiresAt   int64  `json:"expiresAt"`
-		} `json:"claudeAiOauth"`
-	}
-	if err := json.Unmarshal(data, &file); err != nil {
-		return fmt.Errorf("parsing credentials failed: %w", err)
-	}
-	token := strings.TrimSpace(file.ClaudeAiOauth.AccessToken)
-	if token == "" {
-		return fmt.Errorf("no access token in credentials")
-	}
-	if file.ClaudeAiOauth.ExpiresAt <= 0 {
-		return fmt.Errorf("no expiry in credentials")
-	}
-	c.credentialAccessToken = token
-	c.credentialExpiresAt = time.UnixMilli(file.ClaudeAiOauth.ExpiresAt)
-	return nil
 }

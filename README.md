@@ -26,21 +26,39 @@ pi
 
 ## Running using the agent cli
 
-It creates the docker container and relevant volumes for pnpm for improved speed and isolation.
+It creates the docker container and mounts relevant volumes for improved speed and isolation.
 
 ```sh
 agent
 ```
 
-Create an alias in your powershell $PROFILE, example:
+### Configuration
 
-```sh
-function pi {
-    & 'C:\Users\bfang\go\bin\agent.exe' --docker-desktop --llama-swap 'C:\Users\bfang\Projects\agent-container\llama-swap.yml' @args
+Options in `~/.agent-container.json` are loaded first and can be overwritten by cli args
+
+All defaults are false or ""
+
+| Option           | Type    | Description                                                                              |
+| ---------------- | ------- | ---------------------------------------------------------------------------------------- |
+| `docker-desktop` | boolean | Autostart Docker Desktop (Windows only)                                                  |
+| `orbstack`       | boolean | Autostart OrbStack (macOS only)                                                          |
+| `llama-swap`     | string  | Autostart llama-swap using this config (absolute path)                                   |
+| `proxy`          | string  | Autostart http proxy on 9931. format: `host:port`                                        |
+| `claude-proxy`   | boolean | Autostart Claude subscription proxy on 9911                                              |
+| `writable-git`   | boolean | Allow write access to the .git folder                                                    |
+
+Run `agent --help` to see all options
+
+### Example config
+
+```json
+{
+  "docker-desktop": true,
+  "llama-swap": "C:\\Users\\bfang\\Projects\\agent-container\\llama-swap.yml"
 }
 ```
 
-This also starts docker & llama-server if they are not yet running.
+Flags override the values from the config, use `--writable-git=false` to turn off an option that is enabled in the config.
 
 # Models (on 16GB VRAM)
 
