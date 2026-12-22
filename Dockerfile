@@ -59,7 +59,7 @@ RUN mise use -g golangci-lint && mise exec golang -- go install github.com/bokwo
 RUN curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh | sh
 RUN git clone https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
 RUN git clone https://github.com/jessarcher/zsh-artisan.git ~/.oh-my-zsh/custom/plugins/artisan
-RUN sed -i "s/plugins=(git)/plugins=(git yarn zsh-autosuggestions composer artisan)/g" ~/.zshrc
+RUN sed -i "s/plugins=(git)/plugins=(git zsh-autosuggestions composer artisan)/g" ~/.zshrc
 RUN pnpm completion zsh >> ~/.zshrc
 RUN echo "source ~/.config/.zshrc" >> ~/.zshrc
 # Herdr
@@ -104,6 +104,10 @@ RUN uvx mcp-for-blender --help && npx -y chrome-devtools-mcp --help
 COPY --chown=assistant:assistant ./home/assistant /home/assistant
 # Upgrade agents (when using docker cache is outdated)
 RUN claude --update && pi update && /home/assistant/.local/bin/mise up
+
+ENV ZSH_COMPDUMP=/home/assistant/.oh-my-zsh/cache/.zcompdump
+RUN zsh -i -c exit 
+
 EXPOSE 80
 EXPOSE 3000
 EXPOSE 5173

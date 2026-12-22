@@ -80,10 +80,10 @@ models:
     capabilities:
       in: [text, image, video]
       tools: true
-      context: 100000
+      context: 140000
     metadata:
       reasoning_levels: [low, medium, high, xhigh]
-    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 64 --load-mode none --no-mmproj-offload --model D:\ai-models\unsloth\Muse-Glimmer-1.5-30B-GGUF\Muse-Glimmer-1.5-30B-UD-IQ3_XXS.gguf --mmproj D:\ai-models\unsloth\Muse-Glimmer-1.5-30B-GGUF\mmproj-Muse-Glimmer-1.5-30B-BF16.gguf --ctx-size 100000
+    cmd: C:\Users\bfang\Projects\llama\llama-server.exe --port ${PORT} --fit off --n-gpu-layers all --parallel 1 --threads 8 --threads-batch 12 --temp 1.0 --top-p 0.95 --top-k 64 --load-mode none --no-mmproj-offload --model D:\ai-models\unsloth\Muse-Glimmer-1.5-30B-GGUF\Muse-Glimmer-1.5-30B-UD-IQ3_XXS.gguf --mmproj D:\ai-models\unsloth\Muse-Glimmer-1.5-30B-GGUF\mmproj-Muse-Glimmer-1.5-30B-BF16.gguf --ctx-size 140000
 
   luminescent-void:
     name: Luminescent-Void 31B
