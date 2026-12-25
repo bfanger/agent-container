@@ -13,6 +13,13 @@ docker build --tag agent --no-cache .
 go install ./cmd/agent
 ```
 
+To enable the reverse engineering addons build the `rea` variant:
+
+```sh
+docker build --build-arg VARIANT=rea --tag agent:rea .
+agent --docker-image=agent:rea
+```
+
 To run a local model:
 Install [LM Studio](https://lmstudio.ai/) and enable the dev server on port 9931 or run [llama.cpp](https://github.com/ggml-org/llama.cpp)
 
@@ -36,17 +43,18 @@ agent
 
 Options in `~/.agent-container.json` are loaded first and can be overwritten by cli args
 
-All defaults are false or ""
+All defaults are false or "" unless noted otherwise
 
-| Option           | Type    | Description                                                                              |
-| ---------------- | ------- | ---------------------------------------------------------------------------------------- |
-| `docker-desktop` | boolean | Autostart Docker Desktop (Windows only)                                                  |
-| `orbstack`       | boolean | Autostart OrbStack (macOS only)                                                          |
-| `llama-swap`     | string  | Autostart llama-swap using this config (absolute path)                                   |
-| `proxy`          | string  | Autostart http proxy on 9931. format: `host:port`                                        |
-| `claude-proxy`   | boolean | Autostart Claude subscription proxy on 9911                                              |
-| `writable-git`   | boolean | Allow write access to the .git folder                                                    |
-| `harness`        | string  | Run this command in Herdr at start up (e.g. `pi`)                                        |
+| Option           | Type    | Description                                            |
+| ---------------- | ------- | ------------------------------------------------------ |
+| `docker-desktop` | boolean | Autostart Docker Desktop (Windows only)                |
+| `orbstack`       | boolean | Autostart OrbStack (macOS only)                        |
+| `llama-swap`     | string  | Autostart llama-swap using this config (absolute path) |
+| `proxy`          | string  | Autostart http proxy on 9931. format: `host:port`      |
+| `claude-proxy`   | boolean | Autostart Claude subscription proxy on 9911            |
+| `writable-git`   | boolean | Allow write access to the .git folder                  |
+| `harness`        | string  | Run this command in Herdr at start up (e.g. `pi`)      |
+| `docker-image`   | string  | Docker image to run (default: `agent`)                 |
 
 Run `agent --help` to see all options
 

@@ -18,6 +18,7 @@ type Config struct {
 	WritableGit   bool   `json:"writable-git"`
 	NoGit         bool   `json:"no-git"`
 	Harness       string `json:"harness"`
+	DockerImage   string `json:"docker-image"`
 	Dry           bool   `json:"dry"`
 }
 

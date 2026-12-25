@@ -21,7 +21,7 @@ import (
 )
 
 func main() {
-	config := Config{}
+	config := Config{DockerImage: "agent"}
 
 	flag.Bool("dry", config.Dry, "print docker command without running")
 	if runtime.GOOS == "windows" {
@@ -36,6 +36,7 @@ func main() {
 	flag.Bool("writable-git", config.WritableGit, "Allow write access to the .git folder (default: readonly)")
 	flag.Bool("no-git", config.NoGit, "Allow starting in a folder without git")
 	flag.String("harness", config.Harness, "Run this command in Herdr at start up (example: pi)")
+	flag.String("docker-image", config.DockerImage, "Docker image to run")
 	configFile := flag.String("config", "", "Load options from config file. (default: ~/.agent-container.json)")
 	noConfig := flag.Bool("no-config", false, "Skip config file")
 	flag.Parse()
@@ -177,7 +178,7 @@ func main() {
 	for key, value := range env {
 		runArgs = append(runArgs, "--env", key+"="+value)
 	}
-	runArgs = append(runArgs, "agent")
+	runArgs = append(runArgs, config.DockerImage)
 	runArgs = append(runArgs, "/home/assistant/.config/init.sh")
 	runArgs = append(runArgs, command...)
 
